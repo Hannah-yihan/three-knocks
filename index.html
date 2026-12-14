@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Three Knocks — a two-sentence story</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="world" id="world">
+    <section class="stage" id="stage">
+
+      <!-- layer 1: what is behind the wall -->
+      <div class="sky" id="sky">
+        <div class="moon"></div>
+        <div class="stars" id="stars" aria-hidden="true"></div>
+      </div>
+
+      <!-- layer 2: the wall (it gets a hole punched in it) -->
+      <div class="wall" id="wall">
+        <div class="plaster"></div>
+
+        <div class="clock" aria-hidden="true">
+          <span class="hand hour"></span>
+          <span class="hand minute"></span>
+          <span class="pin"></span>
+        </div>
+
+        <div class="knockmarks" id="knockmarks">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div class="cracks" id="cracks"></div>
+      </div>
+
+      <!-- layer 3: the lamp you can turn on -->
+      <div class="lamp" id="lamp" role="button" tabindex="0" aria-label="Turn the lamp on or off">
+        <span class="shade"></span>
+        <span class="stem"></span>
+        <span class="base"></span>
+      </div>
+      <div class="lampglow" aria-hidden="true"></div>
+
+      <!-- text -->
+      <p class="sentence s1" id="s1">
+        Every night at 3:00 a.m., someone knocks three times on the wall behind my bed.
+      </p>
+      <p class="sentence s2" id="s2">
+        I live on the top floor&nbsp;— behind that wall there is nothing but the sky.
+      </p>
+
+      <div class="counter" id="counter">0 / 3</div>
+      <div class="arrow" id="arrow" aria-hidden="true"></div>
+      <p class="hint" id="hint">Press <kbd>L</kbd> to switch on the lamp</p>
+
+      <p class="legend" id="legend">keydown · pointerenter · click · scroll</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
