@@ -45,74 +45,10 @@ for (let i = 0; i < 150; i++) {
   starsEl.appendChild(star);
 }
 
-/* ---------- sound: a knock synthesised with the Web Audio API ---------- */
-
-let audioCtx = null;
-
-function knockSound(strength = 1) {
-  try {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      audioCtx = new Ctx();
-    }
-    if (audioCtx.state === "suspended") audioCtx.resume();
-
-    const now = audioCtx.currentTime;
-
-    // the dry "tock" of knuckles on plaster
-    const length = Math.floor(audioCtx.sampleRate * 0.16);
-    const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < length; i++) {
-      const decay = Math.pow(1 - i / length, 3.2);
-      data[i] = (Math.random() * 2 - 1) * decay;
-    }
-    const noise = audioCtx.createBufferSource();
-    noise.buffer = buffer;
-
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.value = 520;
-
-    const noiseGain = audioCtx.createGain();
-    noiseGain.gain.value = 0.5 * strength;
-
-    noise.connect(filter);
-    filter.connect(noiseGain);
-    noiseGain.connect(audioCtx.destination);
-    noise.start(now);
-
-    // the low thump underneath it
-    const osc = audioCtx.createOscillator();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(130, now);
-    osc.frequency.exponentialRampToValueAtTime(46, now + 0.18);
-
-    const oscGain = audioCtx.createGain();
-    oscGain.gain.setValueAtTime(0.35 * strength, now);
-    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-
-    osc.connect(oscGain);
-    oscGain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 0.28);
-  } catch (err) {
-    /* sound is a bonus: if the browser blocks it, the page still works */
-  }
-}
-
 /* ---------- little helpers ---------- */
 
 function say(text) {
   hint.innerHTML = text;
-}
-
-function shakeStage() {
-  stage.classList.remove("shake");
-  void stage.offsetWidth; // restart the animation
-  stage.classList.add("shake");
-  window.setTimeout(() => stage.classList.remove("shake"), 260);
 }
 
 function crackAt(x, y) {
@@ -201,8 +137,6 @@ wall.addEventListener("click", (event) => {
   counter.textContent = state.knocks + " / 3";
   counter.classList.add("show");
 
-  knockSound(1 + state.knocks * 0.15);
-  shakeStage();
   crackAt(event.clientX, event.clientY);
 
   if (state.knocks === 1) {
@@ -224,8 +158,6 @@ function openWall() {
   s1.classList.add("gone");
   s2.classList.add("show");
 
-  knockSound(1.6);
-  shakeStage();
   stage.style.setProperty("--hole", "2.5vmin");
 
   // make the page tall enough to scroll through the hole
