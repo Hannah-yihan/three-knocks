@@ -16,7 +16,7 @@ open — and scrolling pushes the camera through the hole until the room, and th
 | --- | --- | --- |
 | `keydown` | `document` | `L` switches the lamp on and off (revealing sentence 1), `R` restarts the story |
 | `pointerenter` | `#wall` | Hovering the wall reveals three pale knock marks and asks you to knock |
-| `click` | `#wall` | Each click is a knock: a synthesised sound, a shake, a dent, a counter 1/3 → 3/3. The third knock breaks the wall |
+| `click` | `#wall` | Each click is a knock: a dent appears where you clicked and the counter goes 1/3 → 3/3. The third knock breaks the wall |
 | `scroll` | `window` | Scrolling feeds a 0 → 1 progress value into CSS custom properties that open the hole in the wall and fade sentence 2 in |
 
 The lamp itself is also clickable (and focusable, `Enter` / `Space`), so the page still works on a
@@ -29,15 +29,14 @@ Nothing runs on `window.onload`: the script is loaded at the end of `<body>`, so
 ```
 index.html   markup and the two sentences
 style.css    the room, the wall mask, the sky, the typography
-script.js    every event listener, the Web Audio knock, the scroll progress
+script.js    every event listener and the scroll progress
 ```
 
 ## Running it
 
-Open `index.html` in any modern browser — no build step, no dependencies, no assets.
+Open `index.html` in any modern browser — no build step, no dependencies, no assets, no sound files.
 
-## Notes
+## Note
 
-- The knock sound is generated with the Web Audio API, so there is no audio file to ship. Browsers only
-  allow audio after a user gesture; the first knock is that gesture.
-- If your browser blocks audio, the visual feedback still works.
+Everything is drawn with CSS and a few generated `div`s: the sky, the stars, the clock, the lamp and the
+hole in the wall. The page also keeps working on a touchscreen, where the lamp can be tapped.
